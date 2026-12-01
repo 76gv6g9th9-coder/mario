@@ -1,16 +1,16 @@
 let caseLang='zh';
 const ct=(zh,en)=>caseLang==='zh'?zh:en;
-const chapters=[["launch", 31, "方程豹设计发布会动态视觉", "Launch visuals"], ["screens", 32, "发布会截图", "Launch screenshots"], ["challenge", 33, "项目挑战", "Project challenges"], ["review", 34, "后续复盘", "Retrospective"], ["ambient", 35, "氛围灯设计", "Ambient lighting"], ["background", 36, "项目背景", "Project background"], ["result", 37, "项目结果", "Project results"], ["coordination", 38, "项目难点", "Project challenges"]];
+const chapters=[["pdf-34", 34, "", ""], ["pdf-35", 35, "", ""], ["pdf-36", 36, "", ""], ["pdf-37", 37, "", ""], ["pdf-38", 38, "", ""], ["pdf-39", 39, "", ""], ["pdf-40", 40, "", ""], ["pdf-41", 41, "", ""]];
 let imageTrigger,progressFrame=0;
 const viewer=document.getElementById('image-viewer');
-const asset=p=>`assets/lighting-full/page-${String(p).padStart(2,'0')}.jpg?v=35`;
+const asset=p=>`assets/lighting-full/page-${String(p).padStart(2,'0')}.jpg?v=120103`;
 function board(page){const chapter=chapters.find(c=>c[1]===page);const title=ct(`PDF 第 ${page} 页`,`PDF page ${page}`);return `<section class="pdf-page" data-pdf-page="${page}" ${chapter?`id="${chapter[0]}"`:''} aria-label="${title}"><button class="board-open" data-page="${page}" aria-label="${ct('放大查看完整页面','Enlarge the complete page')} · ${title}"><img src="${asset(page)}" width="3072" height="1728" alt="${title}${chapter?' · '+ct(chapter[2],chapter[3]):''}" loading="lazy"></button></section>`}
 function renderCase(){
  document.documentElement.lang=caseLang==='zh'?'zh-CN':'en';
  document.querySelectorAll('[data-case-language]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.caseLanguage===caseLang)));
  document.getElementById('case-return').textContent=ct('← 返回作品案例','← All projects');
- document.getElementById('case-main').innerHTML=`<section class="pdf-cover" id="cover" data-pdf-page="30"><h1 class="visually-hidden">发布会视觉 & 氛围灯设计</h1><div class="cover-spread"><button class="board-open cover-open" data-page="30" aria-label="${ct('放大项目封面','Enlarge project cover')}"><img class="cover-board" src="${asset(30)}" width="3072" height="1728" alt="发布会视觉 & 氛围灯设计" fetchpriority="high"></button><div class="cover-car-anchor" aria-hidden="true"></div></div></section>`+
- Array.from({length:8},(_,i)=>board(i+31)).join('')+
+ document.getElementById('case-main').innerHTML=`<section class="pdf-cover" id="cover" data-pdf-page="33"><h1 class="visually-hidden">发布会视觉 & 氛围灯设计</h1><div class="cover-spread"><button class="board-open cover-open" data-page="33" aria-label="${ct('放大项目封面','Enlarge project cover')}"><img class="cover-board" src="${asset(33)}" width="3072" height="1728" alt="发布会视觉 & 氛围灯设计" fetchpriority="high"></button><div class="cover-car-anchor" aria-hidden="true"></div></div></section>`+
+ Array.from({length:8},(_,i)=>board(i+34)).join('')+
  `<footer class="case-end"><a href="index.html#work">← ${ct('返回作品案例','All projects')}</a><a href="assets/Mario-Portfolio.pdf" target="_blank" rel="noopener">PDF ↗</a></footer>`;
  document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>openImage(b));
  progress();
