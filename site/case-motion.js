@@ -143,7 +143,6 @@
  function scan(){
   main.querySelectorAll('.board-open').forEach(button=>{if(button.parentElement.classList.contains('board-viewport'))return;const wrap=document.createElement('div');wrap.className='board-viewport';button.before(wrap);wrap.append(button)});
   main.querySelectorAll('.pdf-page'+(location.pathname.endsWith('/gap.html')?',.pdf-cover':'')).forEach(page=>{if(seen.has(page))return;seen.add(page);if(reduced.matches||!observer)return;page.dataset.revealEffect=location.pathname.endsWith('/gap.html')?'glass':'brush';page.classList.add('reveal-pending');observer.observe(page)});
-  main.querySelectorAll('.pdf-page .board-viewport').forEach(wrap=>{const img=wrap.querySelector('img'),ratio=Number(img.getAttribute('width'))/Number(img.getAttribute('height'));wrap.style.setProperty('--sheet-fit',Math.min(wrap.clientWidth,Math.max(180,innerHeight-headerHeight()-24)*ratio)+'px')});
   labels();alignPages();scheduleFocus();numberPages();
  }
  addEventListener('resize',scan);scan();setScale(80);document.documentElement.classList.add('case-motion-ready');new MutationObserver(scan).observe(main,{childList:true});

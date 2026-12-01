@@ -8,7 +8,8 @@ html.isc-opening-active .case-page-counter,html.portal-arriving .case-page-count
 @media(max-width:760px){.case-zoom{position:fixed;right:16px;bottom:16px;z-index:45;margin:0;padding:9px 12px;background:#141616ed;border:1px solid #ffffff26;border-radius:24px;backdrop-filter:blur(12px)}.case-zoom input{width:95px}.viewer-zoom{gap:5px}.viewer-zoom input{width:74px}.viewer-zoom .zoom-label{display:none}.image-toolbar>div{gap:8px}.case-page #image-zoom{display:none}}
 @media(prefers-reduced-motion:reduce){.case-motion-ready .reveal-pending .board-open>img{opacity:1}.reveal-particles{display:none}}
 
-.pdf-page .board-viewport>.board-open{width:calc(var(--sheet-fit,100%) * var(--case-zoom))}
+.pdf-page .board-viewport>.board-open{width:calc(100% * var(--case-zoom))}
+.case-main .pdf-demo{width:calc(min(100%,2200px) * var(--case-zoom));max-width:none;margin-inline:auto}
 html.case-motion-ready{scroll-padding-top:0}.case-motion-ready .pdf-cover{scroll-margin-top:64px}@media(max-width:760px){.case-motion-ready .pdf-cover{scroll-margin-top:95px}}
 
 .case-main .pdf-cover{display:block;align-content:center;overflow-x:auto}.case-main .pdf-cover .cover-spread{width:calc(min(100%,2200px) * var(--case-zoom));max-width:none;margin-inline:auto}.case-main .pdf-cover .board-viewport>.board-open{width:100%}

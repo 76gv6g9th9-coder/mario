@@ -3,7 +3,7 @@ const ct=(zh,en)=>caseLang==='zh'?zh:en;
 const chapters=[["pdf-43", 43, "", ""], ["pdf-44", 44, "", ""]];
 let imageTrigger,progressFrame=0;
 const viewer=document.getElementById('image-viewer');
-const asset=p=>`assets/gap-full/page-${String(p).padStart(2,'0')}.jpg?v=120103`;
+const asset=p=>`assets/gap-full/page-${String(p).padStart(2,'0')}.jpg?v=120205`;
 function board(page){const chapter=chapters.find(c=>c[1]===page);const title=ct(`PDF 第 ${page} 页`,`PDF page ${page}`);return `<section class="pdf-page" data-pdf-page="${page}" ${chapter?`id="${chapter[0]}"`:''} aria-label="${title}"><button class="board-open" data-page="${page}" aria-label="${ct('放大查看完整页面','Enlarge the complete page')} · ${title}"><img src="${asset(page)}" width="3072" height="1728" alt="${title}${chapter?' · '+ct(chapter[2],chapter[3]):''}" loading="lazy"></button></section>`}
 function demoEntries(){return `<div class="gap-demo-links" id="demos" role="group" aria-label="${ct('交互 Demo','Interactive demos')}"><a class="gap-demo-button" href="isc-demo/index.html?embedded=1" target="_blank" rel="noopener">${ct('灯语交互演示','ISC lighting demo')}</a><a class="gap-demo-button" href="formula-demo/index.html?embedded=1" target="_blank" rel="noopener">${ct('向日葵屏交互演示','Sunflower display demo')}</a></div>`}
 function updatePage(){return `<section class="case-panel gap-update-page" id="updates" aria-label="${ct('持续更新','More updates')}" ><p><span>${ct('来不及啦，','Out of time for now,')}</span><span>${ct('持续更新中...','more updates coming...')}</span></p></section>`}

@@ -3,7 +3,7 @@ const ct=(zh,en)=>caseLang==='zh'?zh:en;
 const chapters=[["pdf-26", 26, "", ""], ["pdf-27", 27, "", ""], ["pdf-28", 28, "", ""], ["pdf-29", 29, "", ""], ["pdf-30", 30, "", ""], ["pdf-31", 31, "", ""], ["pdf-32", 32, "", ""]];
 let imageTrigger,progressFrame=0;
 const viewer=document.getElementById('image-viewer');
-const asset=p=>`assets/formula-full/page-${String(p).padStart(2,'0')}.jpg?v=120102`;
+const asset=p=>`assets/formula-full/page-${String(p).padStart(2,'0')}.jpg?v=120205`;
 function board(page){const chapter=chapters.find(c=>c[1]===page);const title=ct(`PDF 第 ${page} 页`,`PDF page ${page}`);return `<section class="pdf-page" data-pdf-page="${page}" ${chapter?`id="${chapter[0]}"`:''} aria-label="${title}"><button class="board-open" data-page="${page}" aria-label="${ct('放大查看完整页面','Enlarge the complete page')} · ${title}"><img src="${asset(page)}" width="3072" height="${page>=27&&page<=30?1730:1728}" alt="${title}${chapter?' · '+ct(chapter[2],chapter[3]):''}" loading="lazy"></button></section>`}
 function demo(){return `<section class="pdf-demo" id="prototype"><div class="prototype-shell"><div class="prototype-top"><span>FORMULA X / DEMO</span><button class="prototype-expand" aria-expanded="false">${ct('展开体验 ↗','Expand experience ↗')}</button></div><iframe class="prototype-frame" src="formula-demo/index.html?embedded=1&amp;lang=${caseLang}" title="${ct('FORMULA X 交互演示','FORMULA X interactive demo')}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div></section>`}
 function renderCase(){

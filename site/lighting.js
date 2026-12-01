@@ -3,7 +3,7 @@ const ct=(zh,en)=>caseLang==='zh'?zh:en;
 const chapters=[["pdf-34", 34, "", ""], ["pdf-35", 35, "", ""], ["pdf-36", 36, "", ""], ["pdf-37", 37, "", ""], ["pdf-38", 38, "", ""], ["pdf-39", 39, "", ""], ["pdf-40", 40, "", ""], ["pdf-41", 41, "", ""]];
 let imageTrigger,progressFrame=0;
 const viewer=document.getElementById('image-viewer');
-const asset=p=>`assets/lighting-full/page-${String(p).padStart(2,'0')}.jpg?v=120103`;
+const asset=p=>`assets/lighting-full/page-${String(p).padStart(2,'0')}.jpg?v=120205`;
 function board(page){const chapter=chapters.find(c=>c[1]===page);const title=ct(`PDF 第 ${page} 页`,`PDF page ${page}`);return `<section class="pdf-page" data-pdf-page="${page}" ${chapter?`id="${chapter[0]}"`:''} aria-label="${title}"><button class="board-open" data-page="${page}" aria-label="${ct('放大查看完整页面','Enlarge the complete page')} · ${title}"><img src="${asset(page)}" width="3072" height="1728" alt="${title}${chapter?' · '+ct(chapter[2],chapter[3]):''}" loading="lazy"></button></section>`}
 function renderCase(){
  document.documentElement.lang=caseLang==='zh'?'zh-CN':'en';
