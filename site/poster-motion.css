@@ -7,3 +7,6 @@
 @media (prefers-reduced-motion:reduce){
  .home-page .poster{--view-x:0deg;--view-y:0deg;transition:none}
 }
+/* Crop only the homepage thumbnails; keep the full project sheets intact. */
+.home-page [data-project="lighting"] .poster-art>img,.home-page [data-project="gap"] .poster-art>img{height:145%;object-position:50% 0;transform-origin:50% 0}
+.home-page [data-project="lighting"] .poster-copy h3{font-family:BlueSkyStandard,MiSans,sans-serif;font-size:clamp(16px,1.55vw,22px);line-height:1.22;letter-spacing:0}
